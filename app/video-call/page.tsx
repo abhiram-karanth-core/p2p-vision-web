@@ -181,6 +181,9 @@ export default function VideoCallPage({
           <button
             onClick={() => {
               webRTCService.current?.endCall();
+              if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+              }
               onLeave();
               setMediaEnabled(false);
             }}
