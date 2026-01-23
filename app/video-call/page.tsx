@@ -180,10 +180,26 @@ export default function VideoCallPage({
 
           <button
             onClick={() => {
+              // 1. Service Cleanup
               webRTCService.current?.endCall();
+
+              // 2. React State Cleanup
               if (localStream) {
-                localStream.getTracks().forEach(track => track.stop());
+                localStream.getTracks().forEach(track => {
+                  track.stop();
+                  track.enabled = false;
+                });
               }
+
+              // 3. direct Video Element Cleanup (Source of Truth)
+              if (localVideoRef.current && localVideoRef.current.srcObject) {
+                const stream = localVideoRef.current.srcObject as MediaStream;
+                stream.getTracks().forEach(track => {
+                  track.stop();
+                  track.enabled = false;
+                });
+              }
+
               onLeave();
               setMediaEnabled(false);
             }}
