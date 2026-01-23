@@ -1,14 +1,14 @@
 # P2P Vision
 
-A peer-to-peer video communication application built with React Native, leveraging WebRTC technology for real-time video and audio streaming.
+A peer-to-peer video communication application built with Next.js, leveraging WebRTC technology for real-time video and audio streaming.
 
 ## 🌟 Features
 
 - **Peer-to-Peer Video Calls**: Direct video communication between users without intermediary servers
 - **WebRTC Integration**: Real-time communication using WebRTC protocol
-- **Cross-Platform**: Runs on both iOS and Android devices
+- **Cross-Platform**: Runs on both iOS and Android devices and browser
 - **Signaling Server**: Custom signaling server for establishing peer connections
-- **Modern React Native**: Built with the latest React Native architecture
+
 
 ### 1. Clone the Repository
 
