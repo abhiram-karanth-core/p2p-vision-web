@@ -182,6 +182,7 @@ export default function VideoCallPage({
             onClick={() => {
               webRTCService.current?.endCall();
               onLeave();
+              setMediaEnabled(false);
             }}
             className="p-4 rounded-full bg-red-600 hover:bg-red-700 text-white transition-all hover:scale-105"
           >
